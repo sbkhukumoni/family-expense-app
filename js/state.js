@@ -41,8 +41,8 @@ function getDefaultState() {
       {
         id: "USR-ADMIN",
         loginId: "admin",
-        password: "admin123",
-        name: "Admin",
+        password: "Admin@123!",
+        name: "Super Admin",
         isAdmin: true,
         permissions: {
           viewDashboard: true,
@@ -59,7 +59,7 @@ function getDefaultState() {
       {
         id: "USR-BASIC-1",
         loginId: "member",
-        password: "1234",
+        password: "@1234!",
         name: "Family Member",
         isAdmin: false,
         permissions: {
