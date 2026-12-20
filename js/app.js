@@ -62,6 +62,14 @@ function renderApp() {
   const loginScreen = document.getElementById("loginScreen");
   const appShell = document.getElementById("appShell");
 
+  const cpSelect = document.getElementById("cpUserSelect");
+        if (cpSelect) {
+  cpSelect.innerHTML = AppState.users
+    .map((u) => `<option value="${u.id}">${u.name} (@${u.loginId})</option>`)
+    .join("");
+                    }
+
+
   // Gate the entire app behind login
   if (!user) {
     loginScreen.classList.remove("hidden");
@@ -93,6 +101,16 @@ function renderApp() {
 // Event Listeners
 document.addEventListener("DOMContentLoaded", () => {
   // Login Form
+
+    document.getElementById("changePasswordForm")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const userId = document.getElementById("cpUserSelect").value;
+  const passEl = document.getElementById("cpNewPassword");
+  changeUserPassword(userId, passEl.value);
+  passEl.value = "";
+});
+
+
   document.getElementById("loginForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const idInput = document.getElementById("loginUserId");

@@ -140,3 +140,18 @@ function renderRBACPanel() {
     )
     .join("");
 }
+function changeUserPassword(userId, newPassword) {
+  if (!can("manageUsers")) {
+    return showToast("Access denied: Only Admin can change passwords.");
+  }
+  const user = AppState.users.find((u) => u.id === userId);
+  if (!user) return;
+  if (!newPassword.trim()) {
+    return showToast("Password cannot be empty.");
+  }
+
+  user.password = newPassword;
+  addAuditLog(`${getActiveUser().name} updated the password for "${user.name}" (@${user.loginId}).`);
+  saveState();
+  showToast(`Password updated for ${user.name}.`);
+}

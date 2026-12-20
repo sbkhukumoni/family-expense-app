@@ -188,6 +188,22 @@
       <!-- View: Admin Checkbox-Driven RBAC -->
       <section id="view-admin" class="view">
         <div class="panel">
+        <h2>Change Admin / User Password</h2>
+        <form id="changePasswordForm" class="form-row">
+            <div class="form-group">
+            <label>Select User</label>
+            <select id="cpUserSelect" required></select>
+            </div>
+            <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="cpNewPassword" placeholder="Enter new password" required />
+            </div>
+            <div class="form-group" style="display:flex; align-items:flex-end;">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Update Password</button>
+            </div>
+        </form>
+        </div>
+
           <h2>Create New Family User</h2>
           <form id="addUserForm" class="form-row">
             <div class="form-group">
